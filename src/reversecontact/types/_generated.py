@@ -1743,6 +1743,7 @@ class BulkEnrichPersonsDataTask(Model):
     created_at: str | None = Field(None, alias="createdAt")
     started_at: str | None = Field(None, alias="startedAt")
     completed_at: str | None = Field(None, alias="completedAt")
+    results_expired_at: str | None = Field(None, alias="resultsExpiredAt")
     links: BulkEnrichPersonsDataTaskLinks | None = Field(None, alias="links")
 
 
@@ -1800,6 +1801,7 @@ class ListTasksDataItemsItem(Model):
     created_at: str | None = Field(None, alias="createdAt")
     started_at: str | None = Field(None, alias="startedAt")
     completed_at: str | None = Field(None, alias="completedAt")
+    results_expired_at: str | None = Field(None, alias="resultsExpiredAt")
     links: ListTasksDataItemsItemLinks | None = Field(None, alias="links")
 
 
@@ -1842,6 +1844,7 @@ class ListTasksItem(Model):
     created_at: str | None = Field(None, alias="createdAt")
     started_at: str | None = Field(None, alias="startedAt")
     completed_at: str | None = Field(None, alias="completedAt")
+    results_expired_at: str | None = Field(None, alias="resultsExpiredAt")
     links: ListTasksItemLinks | None = Field(None, alias="links")
 
 
@@ -1884,6 +1887,7 @@ class GetTaskData(Model):
     created_at: str | None = Field(None, alias="createdAt")
     started_at: str | None = Field(None, alias="startedAt")
     completed_at: str | None = Field(None, alias="completedAt")
+    results_expired_at: str | None = Field(None, alias="resultsExpiredAt")
     links: GetTaskDataLinks | None = Field(None, alias="links")
 
 
@@ -1932,6 +1936,7 @@ class CancelTaskData(Model):
     created_at: str | None = Field(None, alias="createdAt")
     started_at: str | None = Field(None, alias="startedAt")
     completed_at: str | None = Field(None, alias="completedAt")
+    results_expired_at: str | None = Field(None, alias="resultsExpiredAt")
     links: CancelTaskDataLinks | None = Field(None, alias="links")
 
 
@@ -1957,6 +1962,12 @@ class CancelTaskDataLinks(Model):
     self: str | None = Field(None, alias="self")
     results: str | None = Field(None, alias="results")
     operation: str | None = Field(None, alias="operation")
+
+
+class SubmitFeedbackData(Model):
+    status: str | None = Field(None, alias="status")
+    ticket_number: str | None = Field(None, alias="ticketNumber")
+    follow_up_url: str | None = Field(None, alias="followUpUrl")
 
 
 class SearchPeopleAutoSuggestionData(Model):
@@ -2169,5 +2180,6 @@ CancelTaskDataProgress.model_rebuild()
 CancelTaskDataCredits.model_rebuild()
 CancelTaskDataError.model_rebuild()
 CancelTaskDataLinks.model_rebuild()
+SubmitFeedbackData.model_rebuild()
 SearchPeopleAutoSuggestionData.model_rebuild()
 SearchPeopleAutoSuggestionDataSuggestionsItem.model_rebuild()

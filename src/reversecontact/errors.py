@@ -195,6 +195,7 @@ def api_error(response: httpx.Response, body: object, is_json: bool) -> APIError
     elif response.status_code == 429 and code in {
         "DAILY_LIMIT_EXCEEDED",
         "DAILY_EXTRACTION_LIMIT_EXCEEDED",
+        "SUPPORT_TICKET_LIMIT_REACHED",
     }:
         error_type = DailyLimitError
     else:

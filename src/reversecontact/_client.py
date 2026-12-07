@@ -51,6 +51,7 @@ class ReverseContact:
         self.contact = sync.Contact(self._transport)
         self.tasks = sync.Tasks(self._transport)
         self.usage = sync.Usage(self._transport)
+        self.feedback = sync.Feedback(self._transport)
         self.lists = sync.Lists(self._transport)
         self.bulk = sync.Bulk(self._transport)
 
@@ -145,6 +146,7 @@ class AsyncReverseContact:
         self.contact = async_.AsyncContact(self._transport)
         self.tasks = async_.AsyncTasks(self._transport)
         self.usage = async_.AsyncUsage(self._transport)
+        self.feedback = async_.AsyncFeedback(self._transport)
         self.lists = async_.AsyncLists(self._transport)
         self.bulk = async_.AsyncBulk(self._transport)
 

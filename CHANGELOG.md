@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 (2026-12-07)
+
+- Use `feedback.submit` to send product feedback to `POST /v2/feedback`.
+- An HTTP 429 with code `SUPPORT_TICKET_LIMIT_REACHED` now raises `DailyLimitError`.
+
 ## 0.6.0 (2026-11-24)
 
 - Organization Search now calls `/v2/search/companies`, its canonical path: `search.organizations`, `search.organizations_by_prompt`, `search.count_organizations` and `search.organizations_fields` keep their names, requests and answers. The former `/v2/search/organizations` paths answer a `308` redirect to the same route under `/v2/search/companies`, never billed.

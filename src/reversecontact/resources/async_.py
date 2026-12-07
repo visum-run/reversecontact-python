@@ -1145,6 +1145,37 @@ class AsyncUsage(AsyncResource):
         )
 
 
+class AsyncFeedback(AsyncResource):
+    async def submit(
+        self,
+        *,
+        subject: (str | NotGiven | None) = NOT_GIVEN,
+        message: (str | NotGiven | None) = NOT_GIVEN,
+        category: (str | NotGiven | None) = NOT_GIVEN,
+        request_id: (str | NotGiven | None) = NOT_GIVEN,
+        timeout: Timeout | None = None,
+        max_retries: int | None = None,
+        headers: Mapping[str, str] | None = None,
+        **extra: object,
+    ) -> Result[models.SubmitFeedbackData]:
+        """Call submitFeedback. Extra arguments pass through."""
+        return await self._result(
+            OPERATIONS["submitFeedback"],
+            {},
+            parameters(
+                {
+                    "subject": subject,
+                    "message": message,
+                    "category": category,
+                    "requestId": request_id,
+                },
+                extra,
+            ),
+            RequestOptions(timeout, max_retries, headers),
+            models.SubmitFeedbackData.model_validate,
+        )
+
+
 class AsyncLists(AsyncResource):
     def __init__(self, transport: AsyncTransport) -> None:
         super().__init__(transport)

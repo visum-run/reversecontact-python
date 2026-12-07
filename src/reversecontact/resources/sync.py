@@ -1139,6 +1139,37 @@ class Usage(SyncResource):
         )
 
 
+class Feedback(SyncResource):
+    def submit(
+        self,
+        *,
+        subject: (str | NotGiven | None) = NOT_GIVEN,
+        message: (str | NotGiven | None) = NOT_GIVEN,
+        category: (str | NotGiven | None) = NOT_GIVEN,
+        request_id: (str | NotGiven | None) = NOT_GIVEN,
+        timeout: Timeout | None = None,
+        max_retries: int | None = None,
+        headers: Mapping[str, str] | None = None,
+        **extra: object,
+    ) -> Result[models.SubmitFeedbackData]:
+        """Call submitFeedback. Extra arguments pass through."""
+        return self._result(
+            OPERATIONS["submitFeedback"],
+            {},
+            parameters(
+                {
+                    "subject": subject,
+                    "message": message,
+                    "category": category,
+                    "requestId": request_id,
+                },
+                extra,
+            ),
+            RequestOptions(timeout, max_retries, headers),
+            models.SubmitFeedbackData.model_validate,
+        )
+
+
 class Lists(SyncResource):
     def __init__(self, transport: SyncTransport) -> None:
         super().__init__(transport)

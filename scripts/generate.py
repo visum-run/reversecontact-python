@@ -254,6 +254,7 @@ resource_names = [
     "Contact",
     "Tasks",
     "Usage",
+    "Feedback",
     "Lists",
     "Members",
     "Operations",

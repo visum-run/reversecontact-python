@@ -72,7 +72,7 @@ def get_method(client, path):
 
 def test_manifest_matches_snapshot():
     assert set(MAPPING) == set(OPERATIONS)
-    assert len(MAPPING) == 40
+    assert len(MAPPING) == 41
 
 
 @pytest.mark.parametrize("operation_id", MAPPING)

@@ -461,6 +461,7 @@ class TaskResultLineCheck(Model):
     experience_count: int | None = Field(None, alias="experienceCount")
     skill_count: int | None = Field(None, alias="skillCount")
     school_count: int | None = Field(None, alias="schoolCount")
+    speciality_count: int | None = Field(None, alias="specialityCount")
 
 
 class ListExportMemberLine(Model):
@@ -491,6 +492,7 @@ class ListExportPendingLine(Model):
     kind: str | None = Field(None, alias="kind")
     id: str | None = Field(None, alias="id")
     signal: dict[str, object] | None = Field(None, alias="signal")
+    external_id: str | None = Field(None, alias="externalId")
     source: str | None = Field(None, alias="source")
     added_at: str | None = Field(None, alias="addedAt")
     fields: dict[str, object] | None = Field(None, alias="fields")
@@ -1773,6 +1775,7 @@ class BulkEnrichPersonsDataTaskLinks(Model):
 
 class BulkEnrichPersonsParamsItemsItem(Model):
     linkedin_url: str | None = Field(None, alias="linkedinUrl")
+    company_url: str | None = Field(None, alias="companyUrl")
     email: str | None = Field(None, alias="email")
     first_name: str | None = Field(None, alias="firstName")
     last_name: str | None = Field(None, alias="lastName")

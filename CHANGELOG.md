@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1 (2026-12-16)
+
+- `bulk.enrich_persons` can check companies: with `families=["check"]`, an item can carry `company_url`, a company page URL, in place of a person. Only `external_id` may accompany it: domains, names and IDs are refused. The `check` of each result then holds `exists`, `last_update` and `speciality_count`, what `/v2/fetch/companies/check` answers. Such a task has type `enrich_persons` and entity `companies`. A check costs 0 credits on a paid plan and 1 credit per company found on the Free plan.
+- A pending line of a List export (`ListExportPendingLine`) carries `external_id`, your identifier as sent.
+
 ## 0.7.0 (2026-12-07)
 
 - Use `feedback.submit` to send product feedback to `POST /v2/feedback`.
